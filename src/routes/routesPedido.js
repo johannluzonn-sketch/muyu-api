@@ -18,6 +18,10 @@ routesPedido.patch('/:id/estado', verificarToken, soloAdmin, control.cambiarEsta
 routesPedido.post('/', verificarToken, control.crearPedido);
 routesPedido.get('/', verificarToken, control.listarMisPedidos);
 routesPedido.get('/:id/qr', verificarToken, control.generarQR);
+// Rutas libres: las usa el formulario de pago y el panel
+routesPedido.get('/bancos', control.listarBancos);
+routesPedido.get('/estados', control.listarEstados);
+
 routesPedido.get('/:id', verificarToken, control.obtenerPedido);
 
 module.exports = routesPedido;
