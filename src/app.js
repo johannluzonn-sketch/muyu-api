@@ -6,6 +6,7 @@ const routesProducto = require('./routes/routesProducto.js');
 const routesCategoria = require('./routes/routesCategoria.js');
 const routesAuth = require('./routes/routesAuth.js');
 const routesPedido = require('./routes/routesPedido.js');
+const routesReporte = require('./routes/routesReporte.js');
 
 // crear una app de express
 const app = express();
@@ -27,7 +28,7 @@ app.use('/productos', routesProducto);
 app.use('/categorias', routesCategoria);
 app.use('/auth', routesAuth);
 app.use('/pedidos', routesPedido);
-
+app.use('/reportes', routesReporte);
 // RUTAS NO ENCONTRADAS                                          // NUEVO
 app.use((req, res) => {
     res.status(404).json({ error: 'Ruta no encontrada' });
