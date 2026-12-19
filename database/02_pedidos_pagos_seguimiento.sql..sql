@@ -150,7 +150,9 @@ SELECT * FROM seguimiento_pedido ORDER BY id;
 TRUNCATE pedidos, seguimiento_pedido, detalle_pedido, pagos RESTART IDENTITY CASCADE;
 
 
-
+SELECT * FROM pagos;
+SELECT * FROM seguimiento_pedido ORDER BY id;
+SELECT id, nombre, stock FROM productos WHERE id = 1;
 
 
 
