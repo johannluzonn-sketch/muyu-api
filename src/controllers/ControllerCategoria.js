@@ -43,7 +43,7 @@ async function crearCategoria(req, res) {
         return res.status(400).json({ error: 'Datos inválidos' });
     }
     try {
-        const nuevaCategoria = await Categoria.crearCategoria(nombre);
+        const nuevaCategoria = await Categoria.crearCategoria(nombre.trim());
         res.status(201).json(nuevaCategoria);
     } catch (error) {
         console.error(error);
@@ -58,7 +58,7 @@ async function actualizarCategoria(req, res) {
         return res.status(400).json({ error: 'ID no existe' });
     }
     try {
-        const categoriaActualizada = await Categoria.actualizarCategoria(id, nombre);
+        const categoriaActualizada = await Categoria.actualizarCategoria(id, nombre.trim());
         if (!categoriaActualizada) {
             return res.status(404).json({ error: 'Categoría no encontrada' });
         }

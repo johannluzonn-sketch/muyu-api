@@ -24,7 +24,7 @@ async function crearCategoria(nombre){
 
 // Funciones de Actualizar
 async function actualizarCategoria(id, nombre){
-    const r = await pool.query('UPDATE categorias SET nombre = $1 WHERE id = $2 RETURNING *', [nombre, id]);
+    const r = await pool.query('UPDATE categorias SET nombre = $1 WHERE id = $2 AND activo = true RETURNING *', [nombre, id]);
     return r.rows[0];
 }
 
